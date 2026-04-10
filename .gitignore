@@ -1,8 +1,34 @@
-.claude/
+# Зависимости
 node_modules
+
+# Сборка
 dist
+
+# Тесты
 coverage
+
+# Окружение
 *.local
 .env
 .env.*
 !.env.example
+
+# IDE / редакторы
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# ОС
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Claude Code
+.claude
+
+# Логи
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
