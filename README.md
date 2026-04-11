@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Vercel](https://img.shields.io/badge/deployed-vercel-black?style=flat-square&logo=vercel)](https://job-quest-six.vercel.app/)
+[![Vercel](https://img.shields.io/badge/deployed-vercel-black?style=flat-square&logo=vercel)](https://pulseboard-9i0d.onrender.com)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D16-green?style=flat-square&logo=node.js)](https://nodejs.org)
 
 **Дашборд для мониторинга веб-производительности сайтов**
