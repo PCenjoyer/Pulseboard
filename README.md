@@ -1,5 +1,16 @@
 # Pulseboard
 
+<div align="center">
+
+[![Vercel](https://img.shields.io/badge/deployed-vercel-black?style=flat-square&logo=vercel)](https://job-quest-six.vercel.app/)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D16-green?style=flat-square&logo=node.js)](https://nodejs.org)
+
+**Дашборд для мониторинга веб-производительности сайтов**
+
+[Перейти на сайт](https://pulseboard-9i0d.onrender.com)
+
+</div>
+
 Дашборд для мониторинга веб-производительности сайтов — мини-аналог Lighthouse / PageSpeed Insights.
 
 Позволяет запускать аудит любого URL, отслеживать историю метрик и сравнивать результаты двух сайтов.
