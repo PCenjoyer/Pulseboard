@@ -1,10 +1,12 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { fetchAudits, fetchAudit, runAudit, fetchCompare, fetchHistory } from '@/api/audits';
 
-export function useAudits(url?: string) {
+export function useAudits(options?: { url?: string; enabled?: boolean }) {
+  const { url, enabled = true } = options ?? {};
   return useQuery({
     queryKey: ['audits', url],
     queryFn: () => fetchAudits(url),
+    enabled,
   });
 }
 

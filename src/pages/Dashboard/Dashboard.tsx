@@ -24,10 +24,12 @@ const METRIC_LABELS: Record<string, string> = {
 
 export default function Dashboard() {
   const [selectedAudit, setSelectedAudit] = useState<AuditResult | null>(null);
-  const { data: audits, isLoading, error } = useAudits();
+  const [hasSearched, setHasSearched] = useState(false);
+  const { data: audits, isLoading, error } = useAudits({ enabled: hasSearched });
   const runAudit = useRunAudit();
 
   const handleRunAudit = (url: string) => {
+    setHasSearched(true);
     runAudit.mutate(url, {
       onSuccess: (result) => setSelectedAudit(result),
     });
@@ -98,16 +100,52 @@ export default function Dashboard() {
 
       {!selectedAudit && !runAudit.isPending && (
         <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>Недавние аудиты</h2>
-          {isLoading ? (
-            <div className={styles.metricsGrid}>
-              {Array.from({ length: 4 }).map((_, i) => (
-                <Skeleton key={i} variant="card" />
-              ))}
-            </div>
-          ) : error ? (
-            <ErrorMessage message="Не удалось загрузить аудиты. Убедитесь, что API-сервер запущен." />
-          ) : recentAudits.length === 0 ? (
+          {hasSearched ? (
+            <>
+              <h2 className={styles.sectionTitle}>Недавние аудиты</h2>
+              {isLoading ? (
+                <div className={styles.metricsGrid}>
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <Skeleton key={i} variant="card" />
+                  ))}
+                </div>
+              ) : error ? (
+                <ErrorMessage message="Не удалось загрузить аудиты. Убедитесь, что API-сервер запущен." />
+              ) : recentAudits.length === 0 ? (
+                <div className={styles.emptyState}>
+                  <div className={styles.emptyIcon} aria-hidden="true">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                      <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+                      <polyline points="13 2 13 9 20 9" />
+                    </svg>
+                  </div>
+                  <p className={styles.emptyText}>Аудитов пока нет</p>
+                  <p className={styles.emptyHint}>Введите URL выше, чтобы запустить первый аудит производительности</p>
+                </div>
+              ) : (
+                <div className={styles.recentList} role="list" aria-label="Недавние аудиты">
+                  {recentAudits.map((audit) => (
+                    <Link
+                      key={audit.id}
+                      to={`/history?url=${encodeURIComponent(audit.url)}`}
+                      className={styles.recentItem}
+                      role="listitem"
+                    >
+                      <div>
+                        <p className={styles.recentUrl}>{audit.url}</p>
+                        <p className={styles.recentDate}>{formatDate(audit.timestamp)}</p>
+                      </div>
+                      <div className={styles.recentScores}>
+                        <ScoreGauge score={audit.scores.performance} label="Произв." size="small" />
+                        <ScoreGauge score={audit.scores.accessibility} label="Доступ." size="small" />
+                        <ScoreGauge score={audit.scores.seo} label="SEO" size="small" />
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (
             <div className={styles.emptyState}>
               <div className={styles.emptyIcon} aria-hidden="true">
                 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -115,29 +153,8 @@ export default function Dashboard() {
                   <polyline points="13 2 13 9 20 9" />
                 </svg>
               </div>
-              <p className={styles.emptyText}>Аудитов пока нет</p>
+              <p className={styles.emptyText}>Добро пожаловать в Pulseboard</p>
               <p className={styles.emptyHint}>Введите URL выше, чтобы запустить первый аудит производительности</p>
-            </div>
-          ) : (
-            <div className={styles.recentList} role="list" aria-label="Недавние аудиты">
-              {recentAudits.map((audit) => (
-                <Link
-                  key={audit.id}
-                  to={`/history?url=${encodeURIComponent(audit.url)}`}
-                  className={styles.recentItem}
-                  role="listitem"
-                >
-                  <div>
-                    <p className={styles.recentUrl}>{audit.url}</p>
-                    <p className={styles.recentDate}>{formatDate(audit.timestamp)}</p>
-                  </div>
-                  <div className={styles.recentScores}>
-                    <ScoreGauge score={audit.scores.performance} label="Произв." size="small" />
-                    <ScoreGauge score={audit.scores.accessibility} label="Доступ." size="small" />
-                    <ScoreGauge score={audit.scores.seo} label="SEO" size="small" />
-                  </div>
-                </Link>
-              ))}
             </div>
           )}
         </section>

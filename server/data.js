@@ -124,4 +124,4 @@ for (const url of sampleUrls) {
   }
 }
 
-module.exports = { audits, generateAudit };
+export { audits, generateAudit };

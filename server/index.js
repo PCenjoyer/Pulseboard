@@ -1,6 +1,6 @@
-const express = require('express');
-const cors = require('cors');
-const { audits, generateAudit } = require('./data');
+import express from 'express';
+import cors from 'cors';
+import { audits, generateAudit } from './data.js';
 
 const app = express();
 const PORT = 3001;
