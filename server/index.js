@@ -45,8 +45,13 @@ app.post("/api/audits", async (req, res) => {
     audits.push(audit);
     res.status(201).json(audit);
   } catch (err) {
-    console.error("Audit failed:", err);
-    res.status(502).json({ error: err.message || "Failed to run audit" });
+    console.error("Audit failed for", url);
+    console.error("  message:", err?.message);
+    console.error("  cause:", err?.cause);
+    console.error("  stack:", err?.stack);
+    const causeMsg = err?.cause?.code || err?.cause?.message;
+    const message = causeMsg ? `${err.message} (${causeMsg})` : err?.message || "Failed to run audit";
+    res.status(502).json({ error: message });
   }
 });
 
