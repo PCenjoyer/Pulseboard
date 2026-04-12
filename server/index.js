@@ -8,7 +8,6 @@ const PORT = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json());
 
-// GET /api/audits — list all audits (with optional ?url= filter)
 app.get("/api/audits", (req, res) => {
   const { url, limit } = req.query;
   let results = [...audits].sort(
@@ -26,7 +25,6 @@ app.get("/api/audits", (req, res) => {
   res.json(results);
 });
 
-// POST /api/audits — run a new audit
 app.post("/api/audits", async (req, res) => {
   const { url } = req.body;
 
@@ -55,7 +53,6 @@ app.post("/api/audits", async (req, res) => {
   }
 });
 
-// GET /api/audits/compare — compare two URLs
 app.get("/api/audits/compare", (req, res) => {
   const { urlA, urlB } = req.query;
 
@@ -88,7 +85,6 @@ app.get("/api/audits/compare", (req, res) => {
   res.json({ urlA: auditA, urlB: auditB });
 });
 
-// GET /api/audits/:id — single audit details
 app.get("/api/audits/:id", (req, res) => {
   const audit = audits.find((a) => a.id === req.params.id);
 
@@ -99,7 +95,6 @@ app.get("/api/audits/:id", (req, res) => {
   res.json(audit);
 });
 
-// GET /api/history/:url — history of metrics for a URL
 app.get("/api/history/:url(*)", (req, res) => {
   const url = req.params.url;
   const entries = audits
